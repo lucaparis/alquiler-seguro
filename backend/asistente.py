@@ -1,6 +1,8 @@
 import os
 from pathlib import Path
 
+import httpx
+import httpx2
 from dotenv import load_dotenv
 from google import genai
 from google.genai import errors, types
@@ -23,6 +25,14 @@ INSTRUCCION = (
     "Cuando digas que el productor cobra o habría cobrado, aclará el monto. "
     "No uses Markdown: respondé solo con texto plano."
 )
+
+
+# Si el modelo está saturado, Gemini a veces deja la conexión abierta sin
+# responder: cortamos cada pedido a los 20 s (Gemini contesta 504 o se corta
+# la conexión) y probamos con el de respaldo.
+TIMEOUT_MS = 20_000
+# google-genai usa httpx o httpx2 según la versión: atajamos los dos
+TIMEOUTS = (httpx.TimeoutException, httpx2.TimeoutException)
 
 
 class AsistenteError(Exception):
@@ -75,11 +85,15 @@ def responder(mensaje: str, contexto: dict) -> str:
     if not api_key or not modelo:
         raise AsistenteError("Falta configurar GEMINI_API_KEY o GEMINI_MODEL")
     try:
-        client = genai.Client(api_key=api_key)
+        client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(timeout=TIMEOUT_MS),
+        )
         try:
             resp = _generar(client, modelo, mensaje, contexto)
-        except errors.APIError as e:
-            if e.code not in (429, 503) or not respaldo:
+        except (errors.APIError, *TIMEOUTS) as e:
+            saturado = not isinstance(e, errors.APIError) or e.code in (429, 503, 504)
+            if not saturado or not respaldo:
                 raise
             resp = _generar(client, respaldo, mensaje, contexto)
     except Exception as e:
