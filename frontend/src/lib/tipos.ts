@@ -45,4 +45,6 @@ export type MensajeChat = {
   id: string
   rol: "productor" | "asistente"
   texto: string
+  // Respuesta que no pudo llegar del backend: se muestra en rojo
+  error?: boolean
 }

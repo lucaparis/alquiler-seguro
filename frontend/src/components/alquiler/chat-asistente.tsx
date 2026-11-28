@@ -109,7 +109,11 @@ export function ChatAsistente({
                       <MessageContent>
                         <Bubble
                           variant={
-                            m.rol === "productor" ? "secondary" : "muted"
+                            m.error
+                              ? "destructive"
+                              : m.rol === "productor"
+                                ? "secondary"
+                                : "muted"
                           }
                           className="max-w-[85%]"
                         >
