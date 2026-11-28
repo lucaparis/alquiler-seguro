@@ -1,21 +1,15 @@
-# React + TypeScript + Vite + shadcn/ui
+# Alquiler Seguro · Frontend
 
-This is a template for a new Vite project with React, TypeScript, and shadcn/ui.
-
-## Adding components
-
-To add components to your app, run the following command:
+Una sola página, pensada primero para celular: mapa del campo, formulario, resultado, gráfico de campañas y asistente.
 
 ```bash
-npx shadcn@latest add button
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # deja el sitio en dist/
+npm run lint
 ```
 
-This will place the ui components in the `src/components` directory.
-
-## Using components
-
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button"
-```
+- **Cómo correr todo el proyecto:** ver el [README principal](../README.md).
+- **Reglas visuales y marca blanca:** [`DESIGN.md`](DESIGN.md).
+- **Guía paso a paso de lo construido:** [`spec.md`](spec.md).
+- **Componentes de shadcn/ui:** se agregan con `npx shadcn@latest add <componente>` y, si son interactivos, se ajustan a 44px.
