@@ -1,5 +1,5 @@
 import * as React from "react"
-import { AlertCircleIcon, MessageCircleIcon } from "lucide-react"
+import { AlertCircleIcon, MessageCircleIcon, RefreshCwIcon } from "lucide-react"
 
 import { ChatAsistente } from "@/components/alquiler/chat-asistente"
 import {
@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/sheet"
 import { getCobertura } from "@/lib/api"
 import type { Cobertura, MensajeChat } from "@/lib/tipos"
+import { cn } from "@/lib/utils"
 
 export type Ubicacion = { lat: number; lon: number; nombre?: string }
 
@@ -44,29 +45,62 @@ export function InicioPage() {
   const [cobertura, setCobertura] = React.useState<Cobertura | null>(null)
   const [cargando, setCargando] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
+  // Clave de los datos con que se calculó: si cambian, el resultado queda viejo
+  const [calculadoCon, setCalculadoCon] = React.useState<string | null>(null)
+  const irAlResultado = React.useRef(false)
+  const alertaError = React.useRef<HTMLDivElement>(null)
 
   const [mensajes, setMensajes] = React.useState<MensajeChat[]>([])
   const [pensando] = React.useState(false)
 
+  const claveActual = ubicacion ? claveDeCalculo(ubicacion, datos) : null
+  const desactualizado =
+    cobertura !== null && !cargando && claveActual !== calculadoCon
+
   async function calcular() {
     if (!ubicacion) return
+    const params = {
+      lat: ubicacion.lat,
+      lon: ubicacion.lon,
+      hectareas: Number(datos.hectareas),
+      quintales_por_ha: Number(datos.quintales_por_ha),
+      precio_quintal: Number(datos.precio_quintal),
+    }
+    if (
+      !params.hectareas ||
+      !params.quintales_por_ha ||
+      !params.precio_quintal
+    ) {
+      setError("Completá las hectáreas, los quintales y el precio")
+      return
+    }
+    const clave = claveDeCalculo(ubicacion, datos)
     setCargando(true)
     setError(null)
     try {
-      const res = await getCobertura({
-        lat: ubicacion.lat,
-        lon: ubicacion.lon,
-        hectareas: Number(datos.hectareas),
-        quintales_por_ha: Number(datos.quintales_por_ha),
-        precio_quintal: Number(datos.precio_quintal),
-      })
+      const res = await getCobertura(params)
       setCobertura(res)
+      setCalculadoCon(clave)
+      irAlResultado.current = true
     } catch (e) {
       setError(e instanceof Error ? e.message : "No pudimos calcular tu cuota")
     } finally {
       setCargando(false)
     }
   }
+
+  // Scroll suave a "Tu cobertura" cuando llega el resultado (ya renderizado)
+  React.useEffect(() => {
+    if (!cobertura || !irAlResultado.current) return
+    irAlResultado.current = false
+    const reducido = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+    document.getElementById("tu-cobertura")?.scrollIntoView({
+      behavior: reducido ? "auto" : "smooth",
+      block: "start",
+    })
+  }, [cobertura])
 
   // Asistente: se conecta a POST /asistente en el paso 7
   function enviarMensaje(texto: string) {
@@ -82,6 +116,18 @@ export function InicioPage() {
       },
     ])
   }
+
+  // En celular el error puede quedar bajo el botón flotante: lo centramos
+  React.useEffect(() => {
+    if (!error) return
+    const reducido = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+    alertaError.current?.scrollIntoView({
+      behavior: reducido ? "auto" : "smooth",
+      block: "center",
+    })
+  }, [error])
 
   const chat = (className?: string) => (
     <ChatAsistente
@@ -116,7 +162,7 @@ export function InicioPage() {
                   }
                 />
                 {error && (
-                  <Alert variant="destructive">
+                  <Alert variant="destructive" ref={alertaError}>
                     <AlertCircleIcon />
                     <AlertTitle>{error}</AlertTitle>
                     <AlertDescription>Probá de nuevo.</AlertDescription>
@@ -132,15 +178,39 @@ export function InicioPage() {
                 <ResultadoCoberturaCargando />
               ) : (
                 <>
-                  <ResultadoCobertura cobertura={cobertura} />
-                  <Card className="rounded-2xl">
-                    <CardContent>
-                      <GraficoCampanias
-                        campanias={cobertura.campanias}
-                        limite_mm={cobertura.limite_mm}
-                      />
-                    </CardContent>
-                  </Card>
+                  {desactualizado && (
+                    <div
+                      role="status"
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed px-4 py-3"
+                    >
+                      <p className="flex items-center gap-2 text-base font-semibold">
+                        <RefreshCwIcon
+                          className="size-5 text-primary"
+                          aria-hidden
+                        />
+                        Cambiaste datos: volvé a calcular
+                      </p>
+                      <Button variant="outline" onClick={calcular}>
+                        Volver a calcular
+                      </Button>
+                    </div>
+                  )}
+                  <div
+                    className={cn(
+                      "flex flex-col gap-5 transition-opacity duration-150 motion-reduce:transition-none",
+                      desactualizado && "opacity-60"
+                    )}
+                  >
+                    <ResultadoCobertura cobertura={cobertura} />
+                    <Card className="rounded-2xl">
+                      <CardContent>
+                        <GraficoCampanias
+                          campanias={cobertura.campanias}
+                          limite_mm={cobertura.limite_mm}
+                        />
+                      </CardContent>
+                    </Card>
+                  </div>
                 </>
               )}
             </Seccion>
@@ -188,6 +258,12 @@ function Encabezado() {
         <Logo />
       </div>
     </header>
+  )
+}
+
+function claveDeCalculo(u: Ubicacion, d: DatosCampo) {
+  return [u.lat, u.lon, d.hectareas, d.quintales_por_ha, d.precio_quintal].join(
+    "|"
   )
 }
 
