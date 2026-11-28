@@ -14,6 +14,12 @@ import {
   ResultadoCoberturaCargando,
 } from "@/components/alquiler/resultado-cobertura"
 import { AvisoUltimaCampania } from "@/components/alquiler/ultima-campania"
+import {
+  IconoApp,
+  Isotipo,
+  Logo,
+  LogoConAseguradora,
+} from "@/components/marca/logo"
 import { useTheme } from "@/components/theme-provider"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
@@ -67,7 +73,7 @@ export function DesignSystemPage() {
     <div className="mx-auto flex max-w-5xl flex-col gap-14 px-4 py-10 sm:px-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold text-primary">Alquiler Seguro</p>
+          <Logo tamanio="sm" className="mb-2" />
           <h1 className="text-4xl font-bold">Design system</h1>
           <p className="mt-1 max-w-prose text-base text-muted-foreground">
             Tokens y patrones para la app del productor. Los números son datos
@@ -93,6 +99,38 @@ export function DesignSystemPage() {
           </Button>
         </div>
       </header>
+
+      <Seccion
+        titulo="Marca"
+        bajada="La gota y el límite: una gota llena hasta el nivel que decide si cobrás, con las marcas de un pluviómetro."
+      >
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Card className="items-center justify-center rounded-2xl py-12">
+            <Logo tamanio="lg" />
+          </Card>
+          <Card className="items-center justify-center rounded-2xl bg-primary py-12 text-primary-foreground [&_.text-primary]:text-primary-foreground">
+            <Logo tamanio="lg" />
+          </Card>
+        </div>
+        <div className="flex flex-wrap items-end gap-6">
+          <IconoApp className="size-16 rounded-2xl" />
+          <IconoApp />
+          <Isotipo className="size-12 text-primary" />
+          <Isotipo className="size-6 text-primary" />
+          <Isotipo className="size-4 text-foreground" />
+          <LogoConAseguradora
+            aseguradora={
+              <span className="font-heading text-lg font-bold">
+                Tu Aseguradora
+              </span>
+            }
+          />
+        </div>
+        <p className="max-w-prose text-base">
+          <strong>Si no llueve, cobrás.</strong> El seguro que mira el cielo, no
+          el campo.
+        </p>
+      </Seccion>
 
       <Seccion
         titulo="Color"

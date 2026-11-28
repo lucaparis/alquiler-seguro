@@ -8,6 +8,32 @@ Reglas visuales del frontend. Los tokens viven en `src/index.css` y la vitrina s
 
 La pantalla tiene que responder, en este orden: **¿cuánto pago?**, **¿qué me cubre?** y **¿hubiera cobrado?**
 
+## Marca
+- **Promesa:** *Si no llueve, cobrás.*
+- **Bajada:** *El seguro que mira el cielo, no el campo.*
+- **Isotipo, "la gota y el límite":** una gota llena de agua hasta un nivel, con dos marcas a los costados como las de un pluviómetro. Es el mismo límite del gráfico de campañas. Cuenta el producto sin texto: se mira cuánto llovió contra un límite, sin perito.
+- **Logotipo:** "Alquiler **Seguro**" en Bricolage Grotesque, con "Alquiler" en peso medio y "Seguro" en extrabold.
+- **Componentes** (`src/components/marca/logo.tsx`):
+  - `Logo` (`sm`, `md`, `lg`);
+  - `Isotipo`;
+  - `IconoApp`, el cuadrado de marca;
+  - `LogoConAseguradora`, para el co-branding.
+- **Archivos:**
+  - `public/favicon.svg`, que se adapta al modo oscuro;
+  - `public/apple-touch-icon.png`;
+  - `public/marca/isotipo.svg`, `isotipo-512.png` e `icono-app-512.png`, para slides y redes.
+- **Color:** el isotipo usa `currentColor` y va en `text-primary`, así toma el color de cada aseguradora. Sobre fondo de marca se usa en `primary-foreground`.
+- **Co-branding:** la aseguradora es la marca principal y va a la izquierda. Después va un separador y "Alquiler Seguro" como producto. Nunca al revés.
+- **No hacer:**
+  - rotar la gota;
+  - ponerle degradé;
+  - cambiar la línea del límite por un check;
+  - usar el isotipo en azul lluvia (es marca, no dato);
+  - usarlo a menos de 16px.
+
+### Voz
+Somos el vecino que sabe de seguros, no un banco. Hablamos de vos, con frases cortas y números concretos: "En 2022/23 llovieron 117 mm: habrías cobrado". Nunca usamos "siniestro", "prima", "peritaje" ni "índice paramétrico" con el productor. Esas palabras quedan para la aseguradora.
+
 ## Color
 | Token | Uso | No usar para |
 |---|---|---|

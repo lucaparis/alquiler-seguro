@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .fondo { fill: #1b6236 }
+    .marca { color: #fbf9f4 }
+    @media (prefers-color-scheme: dark) { .fondo { fill: #69c27e } .marca { color: #18130e } }
+  </style>
+  <rect class="fondo" width="32" height="32" rx="7"/>
+  <g class="marca" transform="translate(4.8 4.8) scale(0.7)" fill="none">
+    <clipPath id="g"><path d="M16 2.75C16 2.75 6.75 12.9 6.75 19.6a9.25 9.25 0 0 0 18.5 0C25.25 12.9 16 2.75 16 2.75Z"/></clipPath>
+    <rect x="0" y="19" width="32" height="14" fill="currentColor" clip-path="url(#g)"/>
+    <path d="M16 2.75C16 2.75 6.75 12.9 6.75 19.6a9.25 9.25 0 0 0 18.5 0C25.25 12.9 16 2.75 16 2.75Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M1.5 19H4M28 19H30.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>
