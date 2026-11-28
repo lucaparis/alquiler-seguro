@@ -43,7 +43,7 @@ export function MapaCampo({
         role="region"
         aria-label="Mapa: tocá para marcar tu campo"
         className={cn(
-          "group relative isolate h-72 overflow-hidden rounded-2xl border has-[.leaflet-container:focus-visible]:border-ring has-[.leaflet-container:focus-visible]:ring-3 has-[.leaflet-container:focus-visible]:ring-ring/50 sm:h-96 [&_.leaflet-container]:outline-none",
+          "group relative isolate h-72 overflow-hidden rounded-2xl border has-[.leaflet-container:focus-visible]:border-ring has-[.leaflet-container:focus-visible]:ring-3 has-[.leaflet-container:focus-visible]:ring-ring/50 sm:h-96 [&_.leaflet-bar_a]:size-11! [&_.leaflet-bar_a]:text-2xl! [&_.leaflet-bar_a]:leading-11! [&_.leaflet-container]:outline-none",
           className
         )}
       >

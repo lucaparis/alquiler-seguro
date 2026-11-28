@@ -73,7 +73,7 @@ En escritorio (`lg:`) va en dos columnas: el campo y la cobertura a la izquierda
 - [ ] Al hacer submit se llama a `getCobertura` y, mientras tanto, se muestra `ResultadoCoberturaCargando`.
 - [ ] Si sale bien: `ResultadoCobertura` + `GraficoCampanias`, y scroll suave hasta la sección "Tu cobertura" (`scrollIntoView`, respetando reduced-motion).
 - [ ] Si falla: un `Alert variant="destructive"` debajo del botón con "Probá de nuevo". No usar toast para el error principal.
-- [ ] Si se cambia un dato después de calcular, el resultado queda atenuado (`opacity-60`) con el texto "Cambiaste datos: volvé a calcular".
+- [ ] Si se cambia un dato después de calcular, el resultado queda atenuado con el texto "Cambiaste datos: volvé a calcular". El texto pasa a `muted-foreground` (no `opacity-60`, que no cumple 4.5:1) y se apagan solo las barras y los íconos.
 - **Listo cuando** se ven los tres estados (cargando, ok y error) y el gráfico marca en naranja las 5 campañas que pagan.
 
 **Paso 5. Revisión del mínimo**

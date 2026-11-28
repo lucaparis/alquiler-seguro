@@ -137,7 +137,10 @@ export function ChatAsistente({
                 )}
               </MessageScrollerContent>
             </MessageScrollerViewport>
-            <MessageScrollerButton />
+            <MessageScrollerButton
+              size="icon"
+              aria-label="Ir al último mensaje"
+            />
           </MessageScroller>
         </MessageScrollerProvider>
       </CardContent>
@@ -163,7 +166,7 @@ export function ChatAsistente({
                 type="submit"
                 size="icon-sm"
                 variant="default"
-                className="size-9 rounded-full"
+                className="size-11 rounded-full"
                 disabled={!texto.trim() || pensando}
                 aria-label="Enviar pregunta"
               >
