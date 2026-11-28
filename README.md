@@ -10,6 +10,12 @@
 </p>
 
 <p align="center">
+  <a href="https://alquiler-seguro-web.onrender.com"><strong>Probar la app</strong></a> ·
+  <a href="https://alquiler-seguro-web.onrender.com/?marca=demo-azul">Marca blanca</a> ·
+  <a href="https://alquiler-seguro.onrender.com/docs">API</a>
+</p>
+
+<p align="center">
   Aleph Hackathon Rosario 2026 · Track Finanzas
 </p>
 
@@ -82,7 +88,7 @@ Todo el cálculo es determinista y vive en [`backend/calculo.py`](backend/calcul
 | **Backend** | Python, FastAPI, httpx, google-genai |
 | **Frontend** | Vite, React, TypeScript, Tailwind, shadcn/ui, Leaflet, Recharts |
 | **Datos** | [Open-Meteo](https://open-meteo.com/) (lluvia), Esri World Imagery (satélite), Nominatim (búsqueda de zonas) |
-| **Deploy** | Backend en Render |
+| **Deploy** | Render: [frontend](https://alquiler-seguro-web.onrender.com) y [backend](https://alquiler-seguro.onrender.com/docs) |
 
 ## Correrlo en local
 
@@ -135,7 +141,9 @@ Probalo con el caso de Venado Tuerto:
 curl "http://localhost:8000/cobertura?lat=-33.75&lon=-61.97&hectareas=100&quintales_por_ha=15&precio_quintal=10000"
 ```
 
-Con el backend corriendo, la documentación interactiva está en `http://localhost:8000/docs`.
+Con el backend corriendo, la documentación interactiva está en `http://localhost:8000/docs`, y la de producción en <https://alquiler-seguro.onrender.com/docs>.
+
+> En el plan gratis de Render el backend se duerme si no se usa: el primer pedido puede tardar hasta un minuto.
 
 ## Marca blanca
 
