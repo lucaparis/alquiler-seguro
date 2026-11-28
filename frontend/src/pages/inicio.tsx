@@ -28,7 +28,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { getCobertura, getUltimaCampania } from "@/lib/api"
+import { getCobertura, getUltimaCampania, postAsistente } from "@/lib/api"
 import type { Cobertura, MensajeChat, UltimaCampania } from "@/lib/tipos"
 import { cn } from "@/lib/utils"
 
@@ -58,7 +58,7 @@ export function InicioPage() {
   const alertaError = React.useRef<HTMLDivElement>(null)
 
   const [mensajes, setMensajes] = React.useState<MensajeChat[]>([])
-  const [pensando] = React.useState(false)
+  const [pensando, setPensando] = React.useState(false)
 
   // El campo dibujado define la ubicación (centroide) y precarga las hectáreas,
   // que quedan editables en el formulario.
@@ -129,19 +129,42 @@ export function InicioPage() {
     })
   }, [cobertura])
 
-  // Asistente: se conecta a POST /asistente en el paso 7
-  function enviarMensaje(texto: string) {
-    setMensajes((m) => [
-      ...m,
-      { id: crypto.randomUUID(), rol: "productor", texto },
-      {
-        id: crypto.randomUUID(),
+  function agregarMensaje(m: Omit<MensajeChat, "id">) {
+    setMensajes((ms) => [...ms, { id: crypto.randomUUID(), ...m }])
+  }
+
+  // El contexto sale del estado de la página: el campo marcado y el formulario
+  async function enviarMensaje(texto: string) {
+    agregarMensaje({ rol: "productor", texto })
+    if (!ubicacion) {
+      agregarMensaje({
         rol: "asistente",
-        texto: ubicacion
-          ? "Todavía no estoy conectado. Muy pronto te respondo con los números de tu campo."
-          : "Primero marcá tu campo en el mapa.",
-      },
-    ])
+        texto: "Primero marcá tu campo en el mapa.",
+      })
+      return
+    }
+    setPensando(true)
+    try {
+      const { respuesta } = await postAsistente({
+        mensaje: texto,
+        contexto: {
+          lat: ubicacion.lat,
+          lon: ubicacion.lon,
+          hectareas: Number(datos.hectareas),
+          quintales_por_ha: Number(datos.quintales_por_ha),
+          precio_quintal: Number(datos.precio_quintal),
+        },
+      })
+      agregarMensaje({ rol: "asistente", texto: respuesta })
+    } catch {
+      agregarMensaje({
+        rol: "asistente",
+        texto: "No pude responder, probá de nuevo",
+        error: true,
+      })
+    } finally {
+      setPensando(false)
+    }
   }
 
   // En celular el error puede quedar bajo el botón flotante: lo centramos
