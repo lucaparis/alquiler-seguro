@@ -194,7 +194,7 @@ export function InicioPage() {
     <div className="min-h-svh bg-background">
       <Encabezado />
 
-      <main className="mx-auto grid max-w-6xl gap-10 px-4 pt-6 pb-28 sm:px-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:pb-10">
+      <main className="mx-auto grid max-w-6xl gap-10 px-4 pt-6 pb-28 sm:px-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:pb-6">
         <div className="flex min-w-0 flex-col gap-10">
           <Seccion numero={1} titulo="Tu campo">
             <MapaCampo onCambiar={cambiarCampo} />
@@ -275,8 +275,9 @@ export function InicioPage() {
 
         {/* Escritorio: asistente fijo en la columna derecha */}
         <aside className="hidden lg:block">
-          <div className="sticky top-6">
-            {chat("h-[calc(100svh-3rem)] rounded-2xl")}
+          {/* Debajo del header: 4rem del header + 1.5rem arriba y abajo */}
+          <div className="sticky top-22">
+            {chat("h-[calc(100svh-7rem)] rounded-2xl")}
           </div>
         </aside>
       </main>
@@ -309,8 +310,10 @@ export function InicioPage() {
 
 function Encabezado() {
   return (
-    <header className="border-b">
-      <div className="mx-auto flex max-w-6xl items-center px-4 py-3 sm:px-6">
+    // Fijo arriba (h-16). El chat de escritorio y el scroll a las secciones
+    // descuentan esta altura: si cambia, ajustar top-22 y los 7rem del chat.
+    <header className="sticky top-0 z-40 h-16 border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80">
+      <div className="mx-auto flex h-full max-w-6xl items-center px-4 sm:px-6">
         <Logo />
       </div>
     </header>
@@ -338,7 +341,7 @@ function Seccion({
     <section
       id={id}
       aria-labelledby={`${id ?? `seccion-${numero}`}-titulo`}
-      className="flex scroll-mt-6 flex-col gap-5"
+      className="flex scroll-mt-22 flex-col gap-5"
     >
       <h2
         id={`${id ?? `seccion-${numero}`}-titulo`}
