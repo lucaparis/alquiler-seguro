@@ -59,7 +59,7 @@ export function FormularioCampo({
           </span>
         ) : (
           <span className="text-muted-foreground">
-            Tocá el mapa para marcar tu campo
+            Marcá en el mapa las esquinas de tu campo
           </span>
         )}
       </div>
