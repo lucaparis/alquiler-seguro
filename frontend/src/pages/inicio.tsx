@@ -6,7 +6,11 @@ import {
   FormularioCampo,
   type DatosCampo,
 } from "@/components/alquiler/formulario-campo"
-import { MapaCampo, textoCoordenadas } from "@/components/alquiler/mapa-campo"
+import {
+  MapaCampo,
+  textoCoordenadas,
+  type CampoDibujado,
+} from "@/components/alquiler/mapa-campo"
 import { GraficoCampanias } from "@/components/alquiler/grafico-campanias"
 import {
   ResultadoCobertura,
@@ -52,6 +56,21 @@ export function InicioPage() {
 
   const [mensajes, setMensajes] = React.useState<MensajeChat[]>([])
   const [pensando] = React.useState(false)
+
+  // El campo dibujado define la ubicación (centroide) y precarga las hectáreas,
+  // que quedan editables en el formulario.
+  function cambiarCampo(campo: CampoDibujado | null) {
+    if (!campo) {
+      setUbicacion(null)
+      return
+    }
+    setUbicacion({ lat: campo.centro.lat, lon: campo.centro.lon })
+    setDatos((d) => ({
+      ...d,
+      // El input solo acepta enteros: redondeamos, mínimo 1 ha
+      hectareas: String(Math.max(1, Math.round(campo.hectareas))),
+    }))
+  }
 
   const claveActual = ubicacion ? claveDeCalculo(ubicacion, datos) : null
   const desactualizado =
@@ -147,7 +166,7 @@ export function InicioPage() {
       <main className="mx-auto grid max-w-6xl gap-10 px-4 pt-6 pb-28 sm:px-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:pb-10">
         <div className="flex min-w-0 flex-col gap-10">
           <Seccion numero={1} titulo="Tu campo">
-            <MapaCampo punto={ubicacion} onElegir={setUbicacion} />
+            <MapaCampo onCambiar={cambiarCampo} />
             <Card className="rounded-2xl">
               <CardContent className="flex flex-col gap-6">
                 <FormularioCampo
