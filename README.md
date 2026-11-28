@@ -174,4 +174,4 @@ plan.md             fuente de verdad del proyecto
 ## Equipo
 
 - **Luca:** backend, asistente con IA y pitch.
-- **Frontend:** <!-- completar nombre -->
+- **Frontend:** mapa, formulario, resultado, gráfico y asistente en la web.
