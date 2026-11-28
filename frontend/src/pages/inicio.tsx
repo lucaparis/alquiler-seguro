@@ -1,11 +1,12 @@
 import * as React from "react"
-import { AlertCircleIcon, MapPinIcon, MessageCircleIcon } from "lucide-react"
+import { AlertCircleIcon, MessageCircleIcon } from "lucide-react"
 
 import { ChatAsistente } from "@/components/alquiler/chat-asistente"
 import {
   FormularioCampo,
   type DatosCampo,
 } from "@/components/alquiler/formulario-campo"
+import { MapaCampo, textoCoordenadas } from "@/components/alquiler/mapa-campo"
 import { GraficoCampanias } from "@/components/alquiler/grafico-campanias"
 import {
   ResultadoCobertura,
@@ -25,13 +26,6 @@ import { getCobertura } from "@/lib/api"
 import type { Cobertura, MensajeChat } from "@/lib/tipos"
 
 export type Ubicacion = { lat: number; lon: number; nombre?: string }
-
-// Campo de ejemplo hasta que esté el mapa (paso 3)
-const UBICACION_EJEMPLO: Ubicacion = {
-  lat: -33.75,
-  lon: -61.97,
-  nombre: "Venado Tuerto, Santa Fe",
-}
 
 const DATOS_INICIALES: DatosCampo = {
   hectareas: "100",
@@ -106,10 +100,7 @@ export function InicioPage() {
       <main className="mx-auto grid max-w-6xl gap-10 px-4 pt-6 pb-28 sm:px-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:pb-10">
         <div className="flex min-w-0 flex-col gap-10">
           <Seccion numero={1} titulo="Tu campo">
-            <MapaProvisorio
-              ubicacion={ubicacion}
-              onElegir={() => setUbicacion(UBICACION_EJEMPLO)}
-            />
+            <MapaCampo punto={ubicacion} onElegir={setUbicacion} />
             <Card className="rounded-2xl">
               <CardContent className="flex flex-col gap-6">
                 <FormularioCampo
@@ -117,7 +108,11 @@ export function InicioPage() {
                   onCambio={setDatos}
                   onCalcular={calcular}
                   calculando={cargando}
-                  ubicacion={ubicacion?.nombre ?? textoCoordenadas(ubicacion)}
+                  ubicacion={
+                    ubicacion
+                      ? (ubicacion.nombre ?? textoCoordenadas(ubicacion))
+                      : undefined
+                  }
                 />
                 {error && (
                   <Alert variant="destructive">
@@ -170,7 +165,10 @@ export function InicioPage() {
             Preguntale al asistente
           </Button>
         </SheetTrigger>
-        <SheetContent side="bottom" className="h-[85svh] gap-0 rounded-t-2xl p-0">
+        <SheetContent
+          side="bottom"
+          className="gap-0 rounded-t-2xl p-0 data-[side=bottom]:h-[85svh]"
+        >
           <SheetTitle className="sr-only">Asistente</SheetTitle>
           <SheetDescription className="sr-only">
             Preguntale al asistente sobre tu cobertura
@@ -226,35 +224,4 @@ function Seccion({
       {children}
     </section>
   )
-}
-
-// Se reemplaza por MapaCampo (Leaflet) en el paso 3
-function MapaProvisorio({
-  ubicacion,
-  onElegir,
-}: {
-  ubicacion: Ubicacion | null
-  onElegir: () => void
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onElegir}
-      aria-label="Mapa: tocá para marcar tu campo"
-      className="flex h-72 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed bg-muted text-base text-muted-foreground transition-colors hover:bg-secondary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:h-96"
-    >
-      <MapPinIcon
-        className={ubicacion ? "size-8 text-primary" : "size-8"}
-        aria-hidden
-      />
-      {ubicacion
-        ? `Campo marcado: ${textoCoordenadas(ubicacion)}`
-        : "Tocá para marcar tu campo (ejemplo: Venado Tuerto)"}
-    </button>
-  )
-}
-
-function textoCoordenadas(u: Ubicacion | null) {
-  if (!u) return undefined
-  return `${u.lat.toFixed(4)}, ${u.lon.toFixed(4)}`
 }
