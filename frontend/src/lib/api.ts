@@ -1,5 +1,5 @@
-import { coberturaEjemplo } from "./datos-ejemplo"
-import type { Cobertura, CoberturaParams } from "./tipos"
+import { coberturaEjemplo, ultimaCampaniaEjemplo } from "./datos-ejemplo"
+import type { Cobertura, CoberturaParams, UltimaCampania } from "./tipos"
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000"
 const USAR_EJEMPLO = import.meta.env.VITE_USAR_EJEMPLO === "true"
@@ -38,4 +38,21 @@ export async function getCobertura(
   }
 
   return (await res.json()) as Cobertura
+}
+
+export async function getUltimaCampania(
+  lat: number,
+  lon: number
+): Promise<UltimaCampania> {
+  if (USAR_EJEMPLO) {
+    await esperar(DEMORA_EJEMPLO_MS)
+    return ultimaCampaniaEjemplo
+  }
+
+  const query = new URLSearchParams({ lat: String(lat), lon: String(lon) })
+  const res = await fetch(`${API_URL}/ultima-campania?${query}`)
+  if (!res.ok) {
+    throw new Error("No pudimos traer la última campaña")
+  }
+  return (await res.json()) as UltimaCampania
 }

@@ -16,6 +16,7 @@ import {
   ResultadoCobertura,
   ResultadoCoberturaCargando,
 } from "@/components/alquiler/resultado-cobertura"
+import { AvisoUltimaCampania } from "@/components/alquiler/ultima-campania"
 import { Logo } from "@/components/marca/logo"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -27,8 +28,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { getCobertura } from "@/lib/api"
-import type { Cobertura, MensajeChat } from "@/lib/tipos"
+import { getCobertura, getUltimaCampania } from "@/lib/api"
+import type { Cobertura, MensajeChat, UltimaCampania } from "@/lib/tipos"
 import { cn } from "@/lib/utils"
 
 export type Ubicacion = { lat: number; lon: number; nombre?: string }
@@ -47,6 +48,8 @@ export function InicioPage() {
   const [ubicacion, setUbicacion] = React.useState<Ubicacion | null>(null)
   const [datos, setDatos] = React.useState<DatosCampo>(DATOS_INICIALES)
   const [cobertura, setCobertura] = React.useState<Cobertura | null>(null)
+  const [ultimaCampania, setUltimaCampania] =
+    React.useState<UltimaCampania | null>(null)
   const [cargando, setCargando] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
   // Clave de los datos con que se calculó: si cambian, el resultado queda viejo
@@ -97,8 +100,13 @@ export function InicioPage() {
     setCargando(true)
     setError(null)
     try {
-      const res = await getCobertura(params)
+      // La última campaña es un extra: si falla, igual mostramos la cobertura
+      const [res, ultima] = await Promise.all([
+        getCobertura(params),
+        getUltimaCampania(params.lat, params.lon).catch(() => null),
+      ])
       setCobertura(res)
+      setUltimaCampania(ultima)
       setCalculadoCon(clave)
       irAlResultado.current = true
     } catch (e) {
@@ -223,6 +231,9 @@ export function InicioPage() {
                         "[&_*]:text-muted-foreground! [&_.recharts-bar]:opacity-40 [&_[data-slot=card]_svg]:grayscale"
                     )}
                   >
+                    {ultimaCampania && (
+                      <AvisoUltimaCampania datos={ultimaCampania} />
+                    )}
                     <ResultadoCobertura cobertura={cobertura} />
                     <Card className="rounded-2xl">
                       <CardContent>
