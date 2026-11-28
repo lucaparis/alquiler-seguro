@@ -1,0 +1,224 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/bricolage-grotesque";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Alquiler Seguro: design tokens
+ * ----------------------------------------------------------------------------
+ * Todo color de la app sale de estas variables. En los componentes se usan
+ * SOLO clases semánticas (bg-primary, text-sequia, ...), nunca hex ni
+ * colores de la paleta de Tailwind (bg-green-600).
+ *
+ * Reglas fijas (ver frontend/DESIGN.md):
+ *   - Un solo acento: --primary (verde campo). Es el de la marca de la
+ *     aseguradora y se puede reemplazar (ver [data-marca] más abajo).
+ *   - --lluvia y --sequia son colores de DATO: solo para gráfico, badges de
+ *     campaña y el resultado "cobra / no cobra". Nunca en botones.
+ *   - Una sola familia de grises: cálidos (hue ~80).
+ */
+
+@theme inline {
+  --font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Bricolage Grotesque Variable", var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Colores de dominio */
+  --color-lluvia: var(--lluvia);
+  --color-lluvia-suave: var(--lluvia-suave);
+  --color-lluvia-foreground: var(--lluvia-foreground);
+  --color-sequia: var(--sequia);
+  --color-sequia-suave: var(--sequia-suave);
+  --color-sequia-foreground: var(--sequia-foreground);
+  --color-cobra: var(--cobra);
+  --color-cobra-suave: var(--cobra-suave);
+  --color-cobra-foreground: var(--cobra-foreground);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Radios: controles = rounded-lg, tarjetas = rounded-2xl, chips = rounded-full */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Neutros cálidos: papel y tierra */
+  --background: oklch(0.982 0.007 85);
+  --foreground: oklch(0.23 0.025 65);
+  --card: oklch(0.997 0.003 85);
+  --card-foreground: oklch(0.23 0.025 65);
+  --popover: oklch(0.997 0.003 85);
+  --popover-foreground: oklch(0.23 0.025 65);
+  --muted: oklch(0.95 0.012 85);
+  --muted-foreground: oklch(0.47 0.025 65);
+  --accent: oklch(0.94 0.015 85);
+  --accent-foreground: oklch(0.23 0.025 65);
+  --border: oklch(0.885 0.016 80);
+  --input: oklch(0.8 0.02 75);
+
+  /* Acento único: verde campo (marca, reemplazable por la aseguradora) */
+  --primary: oklch(0.44 0.1 152);
+  --primary-foreground: oklch(0.985 0.01 150);
+  --secondary: oklch(0.94 0.035 150);
+  --secondary-foreground: oklch(0.3 0.07 152);
+  --ring: oklch(0.44 0.1 152);
+
+  --destructive: oklch(0.55 0.2 28);
+
+  /* Dominio: lluvia (dato), sequía (dato), cobra (resultado) */
+  --lluvia: oklch(0.55 0.1 238);
+  --lluvia-suave: oklch(0.94 0.03 238);
+  --lluvia-foreground: oklch(0.33 0.08 238);
+  --sequia: oklch(0.66 0.15 62);
+  --sequia-suave: oklch(0.95 0.045 78);
+  --sequia-foreground: oklch(0.38 0.09 55);
+  --cobra: oklch(0.44 0.1 152);
+  --cobra-suave: oklch(0.94 0.035 150);
+  --cobra-foreground: oklch(0.3 0.07 152);
+
+  --chart-1: var(--lluvia);
+  --chart-2: var(--sequia);
+  --chart-3: var(--foreground);
+  --chart-4: var(--primary);
+  --chart-5: var(--muted-foreground);
+
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+.dark {
+  --background: oklch(0.19 0.012 65);
+  --foreground: oklch(0.95 0.01 85);
+  --card: oklch(0.23 0.014 65);
+  --card-foreground: oklch(0.95 0.01 85);
+  --popover: oklch(0.23 0.014 65);
+  --popover-foreground: oklch(0.95 0.01 85);
+  --muted: oklch(0.27 0.014 65);
+  --muted-foreground: oklch(0.74 0.02 80);
+  --accent: oklch(0.3 0.016 65);
+  --accent-foreground: oklch(0.95 0.01 85);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 18%);
+
+  --primary: oklch(0.74 0.13 150);
+  --primary-foreground: oklch(0.2 0.04 152);
+  --secondary: oklch(0.3 0.045 152);
+  --secondary-foreground: oklch(0.9 0.05 150);
+  --ring: oklch(0.74 0.13 150);
+
+  --destructive: oklch(0.7 0.18 25);
+
+  --lluvia: oklch(0.72 0.1 238);
+  --lluvia-suave: oklch(0.3 0.05 238);
+  --lluvia-foreground: oklch(0.88 0.05 238);
+  --sequia: oklch(0.76 0.14 68);
+  --sequia-suave: oklch(0.31 0.05 68);
+  --sequia-foreground: oklch(0.9 0.07 78);
+  --cobra: oklch(0.74 0.13 150);
+  --cobra-suave: oklch(0.3 0.045 152);
+  --cobra-foreground: oklch(0.9 0.05 150);
+}
+
+/*
+ * Marca blanca: la aseguradora o cooperativa cambia SOLO su acento.
+ * Uso: <html data-marca="demo-azul">. Agregar un bloque por cliente.
+ */
+[data-marca="demo-azul"] {
+  --primary: oklch(0.45 0.12 255);
+  --primary-foreground: oklch(0.985 0.01 255);
+  --secondary: oklch(0.94 0.03 255);
+  --secondary-foreground: oklch(0.32 0.09 255);
+  --ring: oklch(0.45 0.12 255);
+}
+.dark[data-marca="demo-azul"],
+.dark [data-marca="demo-azul"] {
+  --primary: oklch(0.74 0.12 255);
+  --primary-foreground: oklch(0.2 0.05 255);
+  --secondary: oklch(0.3 0.05 255);
+  --secondary-foreground: oklch(0.9 0.04 255);
+  --ring: oklch(0.74 0.12 255);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    /* Base 17px: texto más grande para leer en el campo, al sol */
+    font-size: 106.25%;
+    @apply font-sans antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+    min-height: 100svh;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight text-balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  /* Para montos, mm y hectáreas: los dígitos no bailan al cambiar */
+  .cifra {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
