@@ -23,11 +23,31 @@ def lluvia_por_campania(fechas: list[str], lluvias: list) -> dict[int, float]:
     return total
 
 
+def normal_y_limite(lluvias: dict[int, float]) -> tuple[float, int]:
+    normal = median(lluvias.values())
+    return normal, int(normal * 0.7 + 0.5)
+
+
+def evaluar_ultima_campania(lluvias: dict[int, float]) -> dict:
+    _, limite = normal_y_limite(lluvias)
+    lluvia = lluvias[ULTIMA]
+    return {
+        "campania": nombre_campania(ULTIMA),
+        "lluvia_mm": round(lluvia),
+        "limite_mm": limite,
+        "habria_cobrado": lluvia < limite,
+    }
+
+
+def calcular_alquiler(hectareas: float, quintales_por_ha: float,
+                      precio_quintal: float) -> float:
+    return hectareas * quintales_por_ha * precio_quintal
+
+
 def calcular_cobertura(lluvias: dict[int, float], hectareas: float,
                        quintales_por_ha: float, precio_quintal: float) -> dict:
-    normal = median(lluvias.values())
-    limite = int(normal * 0.7 + 0.5)
-    alquiler = hectareas * quintales_por_ha * precio_quintal
+    normal, limite = normal_y_limite(lluvias)
+    alquiler = calcular_alquiler(hectareas, quintales_por_ha, precio_quintal)
 
     campanias, pagos = [], []
     for inicio in sorted(lluvias):
