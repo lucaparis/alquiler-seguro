@@ -20,7 +20,7 @@ export function ResultadoCobertura({ cobertura }: { cobertura: Cobertura }) {
         </p>
         <CardTitle className="font-heading text-4xl font-bold sm:text-5xl">
           <span className="cifra">{formatPesos(cobertura.cuota_anual)}</span>
-          <span className="ml-2 align-middle text-lg font-medium text-muted-foreground">
+          <span className="ml-2 inline-block align-middle text-lg font-medium whitespace-nowrap text-muted-foreground">
             por año
           </span>
         </CardTitle>
@@ -92,6 +92,7 @@ export function ResultadoCoberturaCargando() {
   return (
     <Card
       className="gap-0 rounded-2xl py-0"
+      role="status"
       aria-busy
       aria-label="Calculando tu cuota"
     >

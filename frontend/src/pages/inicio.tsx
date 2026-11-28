@@ -197,8 +197,11 @@ export function InicioPage() {
                   )}
                   <div
                     className={cn(
-                      "flex flex-col gap-5 transition-opacity duration-150 motion-reduce:transition-none",
-                      desactualizado && "opacity-60"
+                      "flex flex-col gap-5",
+                      // Resultado viejo: el texto pasa a gris legible (cumple 4.5:1,
+                      // importante al sol) y se apagan solo barras e íconos.
+                      desactualizado &&
+                        "[&_*]:text-muted-foreground! [&_.recharts-bar]:opacity-40 [&_[data-slot=card]_svg]:grayscale"
                     )}
                   >
                     <ResultadoCobertura cobertura={cobertura} />
