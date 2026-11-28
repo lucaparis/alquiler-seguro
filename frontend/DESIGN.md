@@ -48,7 +48,7 @@ Somos el vecino que sabe de seguros, no un banco. Hablamos de vos, con frases co
 - Un solo acento. Los grises son siempre cálidos (hue ~80), nunca `slate` ni `zinc`.
 - En los componentes van **solo clases semánticas** (`bg-primary`, `text-sequia-foreground`). Nada de hex ni de `bg-green-600`.
 - El color nunca es la única señal: siempre va con texto (badge "Sequía · cobró", leyenda del gráfico).
-- **Marca blanca:** se agrega un bloque `[data-marca="cliente"]` (más su versión `.dark`) en `index.css` que pisa solo `--primary`, `--secondary` y `--ring`. Se activa con `<html data-marca="cliente">`.
+- **Marca blanca:** se agrega un bloque `[data-marca="cliente"]` (más su versión `.dark`) en `index.css` que pisa solo `--primary`, `--secondary` y `--ring`. Se activa con `<html data-marca="cliente">`. Para la demo también se activa con `?marca=cliente` en la URL (ver `src/main.tsx`, donde va el color del `theme-color` de cada marca).
 
 ## Tipografía
 - **Bricolage Grotesque** (`font-heading`): títulos y cifras grandes. Los `h1`–`h4` la usan solos.
