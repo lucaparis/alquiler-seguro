@@ -39,10 +39,15 @@ def evaluar_ultima_campania(lluvias: dict[int, float]) -> dict:
     }
 
 
+def calcular_alquiler(hectareas: float, quintales_por_ha: float,
+                      precio_quintal: float) -> float:
+    return hectareas * quintales_por_ha * precio_quintal
+
+
 def calcular_cobertura(lluvias: dict[int, float], hectareas: float,
                        quintales_por_ha: float, precio_quintal: float) -> dict:
     normal, limite = normal_y_limite(lluvias)
-    alquiler = hectareas * quintales_por_ha * precio_quintal
+    alquiler = calcular_alquiler(hectareas, quintales_por_ha, precio_quintal)
 
     campanias, pagos = [], []
     for inicio in sorted(lluvias):

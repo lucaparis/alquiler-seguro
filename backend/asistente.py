@@ -5,7 +5,8 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import errors, types
 
-from calculo import calcular_cobertura, evaluar_ultima_campania, lluvia_por_campania
+from calculo import (calcular_alquiler, calcular_cobertura,
+                     evaluar_ultima_campania, lluvia_por_campania)
 from open_meteo import lluvia_historica
 
 load_dotenv(Path(__file__).parent / ".env")
@@ -44,12 +45,17 @@ def obtener_cobertura(lat: float, lon: float, hectareas: float,
     return r
 
 
-def obtener_ultima_campania(lat: float, lon: float) -> dict:
-    """Lluvia de la última campaña completa (2025/26), el límite y si habría cobrado."""
+def obtener_ultima_campania(lat: float, lon: float, hectareas: float,
+                            quintales_por_ha: float, precio_quintal: float) -> dict:
+    """Lluvia de la última campaña completa (2025/26), el límite, si habría cobrado
+    y el monto en pesos que habría cobrado (monto_a_cobrar, ya calculado)."""
     try:
-        return evaluar_ultima_campania(_lluvias(lat, lon))
+        r = evaluar_ultima_campania(_lluvias(lat, lon))
     except Exception as e:
         return {"error": f"No se pudieron obtener los datos de lluvia: {e}"}
+    alquiler = calcular_alquiler(hectareas, quintales_por_ha, precio_quintal)
+    r["monto_a_cobrar"] = round(alquiler) if r["habria_cobrado"] else 0
+    return r
 
 
 def _generar(client, modelo: str, mensaje: str, contexto: dict):
