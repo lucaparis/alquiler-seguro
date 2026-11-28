@@ -2,12 +2,20 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 import httpx
 
+from pydantic import BaseModel
+
+from asistente import AsistenteError, responder
 from calculo import calcular_cobertura, evaluar_ultima_campania, lluvia_por_campania
 from open_meteo import lluvia_historica
 
 app = FastAPI(title="Alquiler Seguro")
 app.add_middleware(CORSMiddleware, allow_origins=["*"],
                    allow_methods=["*"], allow_headers=["*"])
+
+
+class ConsultaAsistente(BaseModel):
+    mensaje: str
+    contexto: dict = {}
 
 
 def _lluvias(lat: float, lon: float) -> dict[int, float]:
@@ -25,6 +33,14 @@ def cobertura(lat: float, lon: float,
               precio_quintal: float = Query(gt=0)):
     return calcular_cobertura(_lluvias(lat, lon), hectareas,
                               quintales_por_ha, precio_quintal)
+
+
+@app.post("/asistente")
+def asistente(c: ConsultaAsistente):
+    try:
+        return {"respuesta": responder(c.mensaje, c.contexto)}
+    except AsistenteError as e:
+        raise HTTPException(502, str(e))
 
 
 @app.get("/ultima-campania")
