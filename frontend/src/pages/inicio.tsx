@@ -12,6 +12,7 @@ import {
   ResultadoCobertura,
   ResultadoCoberturaCargando,
 } from "@/components/alquiler/resultado-cobertura"
+import { Logo } from "@/components/marca/logo"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -183,16 +184,8 @@ export function InicioPage() {
 function Encabezado() {
   return (
     <header className="border-b">
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
-        {/* Placeholder del logo de la aseguradora (marca blanca) */}
-        <div
-          className="flex size-10 items-center justify-center rounded-lg bg-primary font-heading text-lg font-bold text-primary-foreground"
-          aria-label="Logo de la aseguradora"
-          role="img"
-        >
-          A
-        </div>
-        <span className="font-heading text-xl font-bold">Alquiler Seguro</span>
+      <div className="mx-auto flex max-w-6xl items-center px-4 py-3 sm:px-6">
+        <Logo />
       </div>
     </header>
   )
